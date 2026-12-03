@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b5e3b">
+  <title>Cena Navideña · La Cosecha En Él</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-in">
+      <p class="hero-tag">🎄 Iglesia Cristiana la cosecha en ÉlLa Cosecha En Él</p>
+      <h1 id="titulo">Cena Navideña</h1>
+      <p id="subtitulo" class="hero-sub">Entre todos hacemos posible la cena. ¡Cada aporte cuenta!</p>
+
+      <div class="avance" aria-live="polite">
+        <div class="avance-top"><span>Avance general</span><strong id="avancePct">0 %</strong></div>
+        <div class="progress progress-hero"><div id="avanceBar" class="bar"></div></div>
+        <p id="avanceTxt" class="avance-txt"></p>
+      </div>
+
+      <div class="hero-acciones">
+        <button type="button" class="btn btn-claro" data-act="ver-condiciones">📋 Ver condiciones</button>
+        <button type="button" id="chipAportante" class="chip" data-act="cambiar-datos" hidden></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section id="banner" class="banner" hidden></section>
+    <section id="entrega" class="entrega" hidden></section>
+
+    <div class="layout">
+      <section>
+        <h2>Elige qué vas a aportar</h2>
+        <p class="ayuda">Toca “Agregar” en cada ítem. Tu canasta queda guardada mientras eliges y la revisas antes de enviar.</p>
+        <div id="catalogo" class="grid"><p class="cargando">Cargando…</p></div>
+      </section>
+
+      <aside class="canasta" aria-label="Tu canasta">
+        <div id="canastaDesktop"></div>
+      </aside>
+    </div>
+
+    <section id="aportantes" class="aportantes" hidden></section>
+  </main>
+
+  <footer class="pie">
+    <p>🎄 Cena Navideña · La Cosecha En Él</p>
+  </footer>
+
+  <!-- Barra fija de canasta (solo celular) -->
+  <button type="button" id="barraCarrito" class="barra-carrito" data-act="abrir-carrito">
+    <span>🧺 Mi canasta (<b id="bcCuenta">0</b>)</span>
+    <span>Ver y enviar ›</span>
+  </button>
+
+  <!-- 1. Condiciones (obligatorias: solo se cierran con la X) -->
+  <dialog id="dlgCondiciones" aria-labelledby="tCond">
+    <div class="dlg">
+      <div class="dlg-head">
+        <h2 id="tCond">Antes de empezar 🎄</h2>
+        <button type="button" class="x" data-act="cerrar-condiciones" aria-label="Cerrar y continuar">✕</button>
+      </div>
+      <div class="dlg-body" id="condCuerpo"></div>
+      <div class="dlg-foot">
+        <button type="button" class="btn btn-primary btn-block" data-act="cerrar-condiciones">Entendido, continuar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. Cómo vas a donar + datos (obligatorio la primera vez) -->
+  <dialog id="dlgModo" aria-labelledby="tModo">
+    <div class="dlg">
+      <div class="dlg-head">
+        <h2 id="tModo">¿Cómo vas a donar?</h2>
+        <button type="button" id="modoCancelar" class="x" data-act="cancelar-modo" aria-label="Cancelar" hidden>✕</button>
+      </div>
+      <div class="dlg-body">
+        <div id="pasoModo">
+          <p class="ayuda">Elige una opción para continuar. Los mínimos cambian según lo que elijas.</p>
+          <div class="modos" id="modosBtns"></div>
+        </div>
+        <form id="formDatos" hidden>
+          <div id="camposDatos"></div>
+          <div class="hp" aria-hidden="true"><label>No llenar<input name="sitio" tabindex="-1" autocomplete="off"></label></div>
+        </form>
+      </div>
+      <div class="dlg-foot" id="footDatos" hidden>
+        <button type="button" class="btn btn-sec" data-act="volver-modo">← Atrás</button>
+        <button type="submit" form="formDatos" class="btn btn-primary btn-crece">Continuar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. Canasta (celular) -->
+  <dialog id="dlgCarrito" aria-labelledby="tCarro">
+    <div class="dlg">
+      <div class="dlg-head">
+        <h2 id="tCarro">🧺 Tu canasta</h2>
+        <button type="button" class="x" data-act="cerrar-carrito" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg-body" id="canastaMovil"></div>
+    </div>
+  </dialog>
+
+  <!-- 4. Resumen para confirmar -->
+  <dialog id="dlgResumen" aria-labelledby="tRes">
+    <div class="dlg">
+      <div class="dlg-head">
+        <h2 id="tRes">Revisa tu aporte</h2>
+        <button type="button" class="x" data-act="cerrar-resumen" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg-body">
+        <div id="resumenCuerpo"></div>
+        <p id="resumenError" class="err err-grande" role="alert" hidden></p>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn btn-sec" data-act="cerrar-resumen">Volver</button>
+        <button type="button" id="btnConfirmar" class="btn btn-primary btn-crece" data-act="confirmar-envio">✅ Confirmar aporte</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 5. Éxito + mensaje de WhatsApp -->
+  <dialog id="dlgExito" aria-labelledby="tExito">
+    <div class="dlg">
+      <div class="dlg-head">
+        <h2 id="tExito">¡Gracias! 🙏</h2>
+        <button type="button" class="x" data-act="cerrar-exito" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dlg-body">
+        <p id="exitoTexto"></p>
+        <label for="msgWa" class="etq">Mensaje para enviar por WhatsApp:</label>
+        <textarea id="msgWa" rows="9" readonly></textarea>
+        <div class="fila-botones">
+          <button type="button" class="btn btn-sec btn-crece" data-act="copiar">📋 Copiar mensaje</button>
+          <a id="btnWa" class="btn btn-wa btn-crece" href="#" target="_blank" rel="noopener">💬 Abrir WhatsApp</a>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn btn-primary btn-block" data-act="cerrar-exito">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:16px">Esta página necesita JavaScript para funcionar.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
