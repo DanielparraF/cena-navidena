@@ -278,7 +278,7 @@ async function enviar(e) {
   if (!ls.length) { mostrar('items'); toast('Elija al menos una cosa para llevar.'); return; }
 
   const v = (n) => (f.elements[n] ? f.elements[n].value.trim() : '');
-  sesion.datos = { nombre: v('nombre'), responsable: v('nombre'), telefono: v('telefono'), lider2: '', telefono2: '', correo: v('correo'), integrantes: '', sitio: v('sitio') };
+  sesion.datos = { nombre: v('nombre'), responsable: v('nombre'), telefono: v('telefono'), lider2: '', telefono2: '', correo: v('correo'), integrantes: '', sitio: '' };
   guardar();
 
   enviando = true;
@@ -302,7 +302,7 @@ async function enviar(e) {
         toast(`${j.error || 'Cambió la disponibilidad.'} Revise lo que va a llevar.`, 8000);
       } else {
         const box = $('#formError');
-        box.textContent = '⚠️ ' + (j.error || 'No pudimos registrar su aporte. Intente de nuevo.');
+        box.textContent = '⚠️ ' + (j.error || 'No pudimos registrar su aporte. Intente de nuevo.') + (j.detalle ? ' (Detalle técnico: ' + j.detalle + ')' : '');
         box.hidden = false;
         box.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }
